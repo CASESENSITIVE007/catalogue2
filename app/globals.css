@@ -2621,18 +2621,25 @@ html:not(.js) .faq__a {
     padding: 30px var(--card-pad);
   }
 
+  /* Phones: all four tabs visible at once as a 2 x 2 grid, nothing hidden off-screen. */
   .tabs {
-    justify-content: flex-start;
-    flex-wrap: nowrap;
-    margin-inline: calc(var(--gutter) * -1);
-    padding-inline: var(--gutter);
-    padding-block: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    overflow: visible;
   }
 
   .tab {
-    flex-shrink: 0;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 12px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .tab svg {
+    width: 18px;
+    height: 18px;
   }
 
   .panel {
@@ -2852,6 +2859,20 @@ html:not(.js) .faq__a {
 
 .deck__card {
   background: var(--bg-2);
+}
+
+/* The cards stacked behind the chosen tab are cut to the front card size, so a
+   taller panel can never spill over the next section. */
+.deck > [role="tabpanel"][aria-hidden="true"] {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+/* Touch screens cannot hover to fan the deck out, so the back cards are hidden there. */
+@media (max-width: 60rem), (hover: none) {
+  .deck > [role="tabpanel"][aria-hidden="true"] {
+    display: none;
+  }
 }
 
 /* Timeline in the process section. */

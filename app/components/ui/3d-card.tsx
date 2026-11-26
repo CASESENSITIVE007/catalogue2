@@ -22,7 +22,10 @@ export const CardContainer = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const [isMouseEntered, setIsMouseEntered] = useState(false);
 
-  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // No tilt for reduced motion, and none on touch screens, where a tap would
+  // otherwise leave the card stuck in its tilted, popped-out state.
+  const still = () =>
+    matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!containerRef.current || still()) return;

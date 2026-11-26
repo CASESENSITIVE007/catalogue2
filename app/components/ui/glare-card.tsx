@@ -73,6 +73,7 @@ export const GlareCard = ({
       )}
       ref={refElement}
       onPointerMove={(event) => {
+        if (event.pointerType !== "mouse") return;
         const rotateFactor = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 0.4;
         const rect = event.currentTarget.getBoundingClientRect();
         const position = { x: event.clientX - rect.left, y: event.clientY - rect.top };
@@ -91,7 +92,8 @@ export const GlareCard = ({
 
         updateStyles();
       }}
-      onPointerEnter={() => {
+      onPointerEnter={(event) => {
+        if (event.pointerType !== "mouse") return;
         isPointerInside.current = true;
         if (refElement.current) {
           setTimeout(() => {
