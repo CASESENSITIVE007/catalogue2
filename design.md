@@ -1,0 +1,12 @@
+# Alif Global Solutions design system: Midnight violet
+
+Chosen by the owner after rejecting the plain Blueprint and Console looks. The site should feel rich, colourful and premium, never text on flat panels.
+
+- **Colour:** deep midnight ground, violet to cyan gradients, with pink, sun and green as accents. Values live in `app/tokens.css`. The light theme uses the same colours on lilac white.
+- **Type:** Bricolage Grotesque for headings, Plus Jakarta Sans for text, JetBrains Mono for code and tags, Caveat for handwritten notes.
+- **Background:** the `.sky` layer in `app/layout.tsx` runs behind every page. Sections add `.glow` blobs.
+- **Doodles:** use `<Doodle>` from `app/components/doodle.tsx`. They draw themselves on scroll. Every section should have at least one.
+- **Cards:** glass surfaces, 24 to 36px corners, at least 26px padding on phones and 36px on desktop. Add `.spot` for the cursor light.
+- **Spacing:** sections use `--section` (128px on desktop), section heads use `--head-gap`. Do not go tighter.
+- **Motion:** use `data-reveal` inside `<Reveal>` for entrances. Hover lifts use the `translate` property so they do not fight the entrance animation. Every loop must stop under reduced motion.
+- **Brand:** always "Alif Global Solutions" (capital A, G and S). The logo is the globe emblem `public/logo.png` (also `app/icon.png` for the browser tab), followed by the name in bold Space Mono, uppercase, letter-spacing 0.1em (`.wordmark` in `app/globals.css`).

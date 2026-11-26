@@ -1,121 +1,47 @@
 import type { Metadata } from "next";
-import { Manrope, Geist } from "next/font/google";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
+import { Bricolage_Grotesque, Caveat, JetBrains_Mono, Plus_Jakarta_Sans, Space_Mono } from "next/font/google";
+import { Navbar } from "./components/navbar";
+import { PointerGlow } from "./components/reveal";
+import { SiteFooter } from "./components/site-footer";
 import "./globals.css";
-import { cn } from "@/lib/utils";
-import { siteConfig } from "@/lib/site-config";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
-
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
+const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
+const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
+const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
+const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"], weight: ["600", "700"] });
+const spaceMono = Space_Mono({ variable: "--font-space-mono", subsets: ["latin"], weight: ["700"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
-  title: {
-    default: `${siteConfig.name} | Website, App & AI Development`,
-    template: `%s | ${siteConfig.name}`,
-  },
-  description: siteConfig.description,
-  keywords: [
-    "website development",
-    "app development",
-    "AI solutions",
-    "AI integration",
-    "AI automation",
-    "Alif Global Solutions",
-  ],
-  authors: [{ name: siteConfig.name }],
-  creator: siteConfig.name,
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: siteConfig.url,
-    siteName: siteConfig.name,
-    title: `${siteConfig.name} | Website, App & AI Development`,
-    description: siteConfig.description,
-    images: [
-      {
-        url: siteConfig.ogImage,
-        width: 1200,
-        height: 630,
-        alt: siteConfig.name,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${siteConfig.name} | Website, App & AI Development`,
-    description: siteConfig.description,
-    images: [siteConfig.ogImage],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  title: "Alif Global Solutions",
+  description: "Alif Global Solutions designs, builds and launches apps, websites and AI products.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+// Applies the saved theme before first paint, and marks that scripting is on so
+// entrance states only ever hide content a script will show again.
+const themeScript = `(function(){var r=document.documentElement;r.classList.add("js");try{var t=localStorage.getItem("theme");if(t)r.setAttribute("data-theme",t)}catch(e){}})()`;
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={cn("scroll-smooth", manrope.variable, "font-sans", geist.variable)} suppressHydrationWarning>
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${bricolage.variable} ${jakarta.variable} ${jetbrains.variable} ${caveat.variable} ${spaceMono.variable} h-full`}
+    >
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`,
-          }}
-        />
-       <link
-  href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
-  rel="stylesheet"
-/>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "ProfessionalService",
-              name: siteConfig.name,
-              url: siteConfig.url,
-              email: siteConfig.email,
-              description: siteConfig.description,
-              areaServed: "Worldwide",
-              sameAs: siteConfig.founders.map((founder) => founder.linkedin),
-              founder: siteConfig.founders.map((founder) => ({
-                "@type": "Person",
-                name: founder.name,
-              })),
-              makesOffer: [
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "Website Development" } },
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "App Development" } },
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Solutions" } },
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Integration" } },
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Automation" } },
-              ],
-            }),
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full flex flex-col font-body-md text-body-md bg-background text-on-surface antialiased overflow-x-hidden">
-        <Header />
-        <main className="flex-1 pb-20 md:pb-0">{children}</main>
-        <Footer />
+      <body className="min-h-full flex flex-col">
+        <div className="sky" aria-hidden="true">
+          <span className="sky__blob sky__blob--a" />
+          <span className="sky__blob sky__blob--b" />
+          <span className="sky__blob sky__blob--c" />
+          <span className="sky__dots" />
+        </div>
+        <PointerGlow />
+        <Navbar />
+        {children}
+        <SiteFooter />
       </body>
     </html>
   );
