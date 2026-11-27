@@ -62,7 +62,7 @@ export function Navbar() {
       <header className="nav">
         <nav aria-label="Main" className="nav__bar">
           <Link href="/" className="wordmark" aria-label="Alif Global Solutions home">
-            <Image src="/logo.png" alt="" width={40} height={40} className="wordmark__logo" priority />
+            <Image src="/alif-logo.png" alt="" width={40} height={40} className="wordmark__logo" priority />
             <span className="wordmark__name">
               <span>Alif Global</span> <span className="wordmark__sub">Solutions</span>
             </span>

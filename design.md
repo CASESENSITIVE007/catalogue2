@@ -9,4 +9,4 @@ Chosen by the owner after rejecting the plain Blueprint and Console looks. The s
 - **Cards:** glass surfaces, 24 to 36px corners, at least 26px padding on phones and 36px on desktop. Add `.spot` for the cursor light.
 - **Spacing:** sections use `--section` (128px on desktop), section heads use `--head-gap`. Do not go tighter.
 - **Motion:** use `data-reveal` inside `<Reveal>` for entrances. Hover lifts use the `translate` property so they do not fight the entrance animation. Every loop must stop under reduced motion.
-- **Brand:** always "Alif Global Solutions" (capital A, G and S). The logo is the globe emblem `public/logo.png` (also `app/icon.png` for the browser tab), followed by the name in bold Space Mono, uppercase, letter-spacing 0.1em (`.wordmark` in `app/globals.css`).
+- **Brand:** always "Alif Global Solutions" (capital A, G and S). The logo is the Alif code-bracket emblem `public/alif-logo.png` (with `app/icon.ico` for the browser tab), followed by the name in bold Space Mono, uppercase, letter-spacing 0.1em (`.wordmark` in `app/globals.css`).

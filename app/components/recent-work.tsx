@@ -59,7 +59,16 @@ const PROJECTS: Project[] = [
     description:
       "E-commerce site for a Tenerife-based artisanal accessories brand, showcasing handmade beaded bags and jewellery built on a slow-fashion, one-of-a-kind philosophy.",
     tone: "violet",
-    lead: true,
+  },
+  {
+    name: "RHC",
+    category: "Real Estate",
+    year: "2026",
+    url: "https://rhc-olive.vercel.app/",
+    image: "/work/rhc.png",
+    description:
+      "Property platform for a Varanasi real estate firm, where buyers and investors explore verified homes, villas and plots, check documents and book guided site visits.",
+    tone: "cyan",
   },
 ];
 
